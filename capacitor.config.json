@@ -1,0 +1,6 @@
+{
+  "appId": "com.gradcrate.toolkit",
+  "appName": "GradCrate",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

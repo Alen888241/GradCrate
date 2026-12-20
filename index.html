@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradCrate | Business, Finance & Marketing Toolkit</title>
+  <meta name="description" content="A free toolkit for business, finance, and marketing graduates. Calculators, cheat sheets, financial indicators, and career resources in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="GradCrate home">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">GradCrate</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="#tools">Calculators</a></li>
+        <li><a class="nav-link" href="#concepts">Cheat Sheets</a></li>
+        <li><a class="nav-link" href="#career">Career Kit</a></li>
+        <li><a class="nav-link" href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Built for Business, Finance &amp; Marketing Graduates</p>
+        <h1>Your toolkit from <span class="highlight">classroom</span> to career.</h1>
+        <p class="hero-lead">
+          Practical calculators, essential frameworks, key financial indicators, and a career checklist &mdash; all in one free, no-signup toolkit.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">Explore tools</a>
+          <a class="btn btn-secondary" href="#concepts">View cheat sheets</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">5</span>
+            <span class="stat-label">Smart calculators</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">15+</span>
+            <span class="stat-label">Key concepts</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Free &amp; private</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools / Calculators -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Calculators</p>
+          <h2>Make the numbers work for you</h2>
+          <p class="section-lead">Quick, practical calculators for everyday business and finance decisions. All calculations run in your browser in INR (&#8377;).</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- ROI Calculator -->
+          <div class="card tool-card">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+            </div>
+            <h3>ROI Calculator</h3>
+            <p class="tool-desc">Measure the return on an investment or campaign.</p>
+            <div class="form-group">
+              <label for="roiGain">Revenue / Gain (&#8377;)</label>
+              <input type="number" id="roiGain" placeholder="e.g. 15000" min="0" step="any">
+            </div>
+            <div class="form-group">
+              <label for="roiCost">Cost / Investment (&#8377;)</label>
+              <input type="number" id="roiCost" placeholder="e.g. 10000" min="0" step="any">
+            </div>
+            <button class="btn btn-primary btn-small" id="calcRoiBtn">Calculate ROI</button>
+            <div class="result" id="roiResult" aria-live="polite">
+              <span class="result-label">Result</span>
+              <span class="result-value" id="roiValue">—</span>
+              <span class="result-note" id="roiNote">Enter values and calculate.</span>
+            </div>
+          </div>
+
+          <!-- Break-even Calculator -->
+          <div class="card tool-card">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Break-Even Point</h3>
+            <p class="tool-desc">Find how many units you need to sell to cover costs.</p>
+            <div class="form-group">
+              <label for="beFixed">Fixed Costs (&#8377;)</label>
+              <input type="number" id="beFixed" placeholder="e.g. 50000" min="0" step="any">
+            </div>
+            <div class="form-group">
+              <label for="bePrice">Price per Unit (&#8377;)</label>
+              <input type="number" id="bePrice" placeholder="e.g. 500" min="0" step="any">
+            </div>
+            <div class="form-group">
+              <label for="beVariable">Variable Cost per Unit (&#8377;)</label>
+              <input type="number" id="beVariable" placeholder="e.g. 200" min="0" step="any">
+            </div>
+            <button class="btn btn-primary btn-small" id="calcBeBtn">Calculate Break-Even</button>
+            <div class="result" id="beResult" aria-live="polite">
+              <span class="result-label">Result</span>
+              <span class="result-value" id="beValue">—</span>
+              <span class="result-note" id="beNote">Enter values and calculate.</span>
+            </div>
+          </div>
+
+          <!-- Compound Interest Calculator -->
+          <div class="card tool-card">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Compound Interest</h3>
+            <p class="tool-desc">See how savings or investments grow over time.</p>
+            <div class="form-group">
+              <label for="ciPrincipal">Principal (&#8377;)</label>
+              <input type="number" id="ciPrincipal" placeholder="e.g. 100000" min="0" step="any">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ciRate">Annual Rate (%)</label>
+                <input type="number" id="ciRate" placeholder="e.g. 8" min="0" step="any">
+              </div>
+              <div class="form-group">
+                <label for="ciYears">Years</label>
+                <input type="number" id="ciYears" placeholder="e.g. 10" min="0" step="any">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ciFreq">Compounded</label>
+              <select id="ciFreq">
+                <option value="1">Annually</option>
+                <option value="4">Quarterly</option>
+                <option value="12" selected>Monthly</option>
+                <option value="365">Daily</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-small" id="calcCiBtn">Calculate Growth</button>
+            <div class="result" id="ciResult" aria-live="polite">
+              <span class="result-label">Result</span>
+              <span class="result-value" id="ciValue">—</span>
+              <span class="result-note" id="ciNote">Enter values and calculate.</span>
+            </div>
+          </div>
+
+          <!-- Markup & Margin Calculator -->
+          <div class="card tool-card">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </div>
+            <h3>Markup &amp; Margin</h3>
+            <p class="tool-desc">Price products confidently by understanding your margins.</p>
+            <div class="form-group">
+              <label for="mmCost">Cost (&#8377;)</label>
+              <input type="number" id="mmCost" placeholder="e.g. 400" min="0" step="any">
+            </div>
+            <div class="form-group">
+              <label for="mmPrice">Selling Price (&#8377;)</label>
+              <input type="number" id="mmPrice" placeholder="e.g. 600" min="0" step="any">
+            </div>
+            <button class="btn btn-primary btn-small" id="calcMmBtn">Calculate</button>
+            <div class="result" id="mmResult" aria-live="polite">
+              <span class="result-label">Result</span>
+              <span class="result-value" id="mmValue">—</span>
+              <span class="result-note" id="mmNote">Enter values and calculate.</span>
+            </div>
+          </div>
+
+          <!-- EMI Calculator -->
+          <div class="card tool-card">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M7 15h.01M11 15h2"/></svg>
+            </div>
+            <h3>EMI Calculator</h3>
+            <p class="tool-desc">Estimate monthly loan payments for education, car, or home loans.</p>
+            <div class="form-group">
+              <label for="emiPrincipal">Loan Amount (&#8377;)</label>
+              <input type="number" id="emiPrincipal" placeholder="e.g. 500000" min="0" step="any">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="emiRate">Annual Interest (%)</label>
+                <input type="number" id="emiRate" placeholder="e.g. 9" min="0" step="any">
+              </div>
+              <div class="form-group">
+                <label for="emiYears">Tenure (Years)</label>
+                <input type="number" id="emiYears" placeholder="e.g. 5" min="0" step="any">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-small" id="calcEmiBtn">Calculate EMI</button>
+            <div class="result" id="emiResult" aria-live="polite">
+              <span class="result-label">Result</span>
+              <span class="result-value" id="emiValue">—</span>
+              <span class="result-note" id="emiNote">Enter values and calculate.</span>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer">Note: These calculators are for educational purposes and quick estimates only, not professional financial advice.</p>
+      </div>
+    </section>
+
+    <!-- Concepts / Cheat Sheets -->
+    <section class="section section-alt" id="concepts">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Cheat Sheets</p>
+          <h2>The essentials, at a glance</h2>
+          <p class="section-lead">Core frameworks, formulas, and financial indicators every business, finance, and marketing graduate should know.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Cheat sheet categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-finance" id="tabBtnFinance" data-tab="tab-finance">Finance</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-marketing" id="tabBtnMarketing" data-tab="tab-marketing" tabindex="-1">Marketing</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-business" id="tabBtnBusiness" data-tab="tab-business" tabindex="-1">Business</button>
+        </div>
+
+        <div class="tab-panel active" role="tabpanel" id="tab-finance" aria-labelledby="tabBtnFinance">
+          <div class="concept-grid">
+            <div class="card concept-card">
+              <h3>Key Financial Ratios</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Current Ratio</span><span class="formula">Current Assets / Current Liabilities</span><span class="formula-hint">Liquidity; &gt; 1 is generally healthy.</span></li>
+                <li><span class="formula-name">Gross Margin</span><span class="formula">(Revenue − COGS) / Revenue × 100</span><span class="formula-hint">Profit after direct costs.</span></li>
+                <li><span class="formula-name">Net Profit Margin</span><span class="formula">Net Income / Revenue × 100</span><span class="formula-hint">Bottom-line profitability.</span></li>
+                <li><span class="formula-name">ROE</span><span class="formula">Net Income / Shareholders' Equity</span><span class="formula-hint">Return generated on equity.</span></li>
+                <li><span class="formula-name">Debt-to-Equity</span><span class="formula">Total Debt / Total Equity</span><span class="formula-hint">Leverage and financial risk.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Key Financial Indicators</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">GDP (Gross Domestic Product)</span><span class="formula">Total value of goods &amp; services produced</span><span class="formula-hint">Measures overall economic growth.</span></li>
+                <li><span class="formula-name">Inflation (CPI)</span><span class="formula">% change in consumer price index</span><span class="formula-hint">Rising inflation reduces purchasing power.</span></li>
+                <li><span class="formula-name">Repo Rate</span><span class="formula">Rate at which central bank lends to banks</span><span class="formula-hint">Influences loan rates and liquidity (key in India/RBI context).</span></li>
+                <li><span class="formula-name">Interest Rate</span><span class="formula">Cost of borrowing / return on savings</span><span class="formula-hint">Affects loans, investments, and spending.</span></li>
+                <li><span class="formula-name">Exchange Rate</span><span class="formula">Value of one currency vs another (e.g., INR/USD)</span><span class="formula-hint">Impacts imports, exports, and inflation.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Market &amp; Valuation Indicators</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">EPS (Earnings Per Share)</span><span class="formula">Net Profit / Number of Shares</span><span class="formula-hint">Profit allocated to each share.</span></li>
+                <li><span class="formula-name">P/E Ratio</span><span class="formula">Share Price / EPS</span><span class="formula-hint">How much investors pay per rupee of earnings.</span></li>
+                <li><span class="formula-name">Market Cap</span><span class="formula">Share Price × Total Shares</span><span class="formula-hint">Total market value of a company.</span></li>
+                <li><span class="formula-name">Dividend Yield</span><span class="formula">Dividend per Share / Share Price × 100</span><span class="formula-hint">Cash return from dividends.</span></li>
+                <li><span class="formula-name">Book Value</span><span class="formula">Assets − Liabilities</span><span class="formula-hint">Net worth of a company on its books.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Time Value of Money</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Future Value</span><span class="formula">FV = PV × (1 + r)<sup>n</sup></span><span class="formula-hint">What money today is worth later.</span></li>
+                <li><span class="formula-name">Present Value</span><span class="formula">PV = FV / (1 + r)<sup>n</sup></span><span class="formula-hint">What future money is worth today.</span></li>
+                <li><span class="formula-name">Rule of 72</span><span class="formula">Years to double ≈ 72 / rate%</span><span class="formula-hint">Quick estimate for doubling time.</span></li>
+                <li><span class="formula-name">EMI (Loan Payment)</span><span class="formula">P × r × (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1)</span><span class="formula-hint">Fixed monthly payment for a loan.</span></li>
+              </ul>
+              <div class="concept-tip">
+                <strong>Tip:</strong> A rupee today is worth more than a rupee tomorrow because it can earn a return.
+              </div>
+            </div>
+            <div class="card concept-card">
+              <h3>Investment Basics</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">ROI</span><span class="formula">(Gain − Cost) / Cost × 100</span><span class="formula-hint">Efficiency of an investment.</span></li>
+                <li><span class="formula-name">NPV (Net Present Value)</span><span class="formula">Present value of inflows − outflows</span><span class="formula-hint">Positive NPV usually means a good project.</span></li>
+                <li><span class="formula-name">IRR (Internal Rate of Return)</span><span class="formula">Discount rate where NPV = 0</span><span class="formula-hint">Higher IRR generally indicates better return.</span></li>
+                <li><span class="formula-name">Payback Period</span><span class="formula">Initial Investment / Annual Cash Inflow</span><span class="formula-hint">Time to recover the investment.</span></li>
+                <li><span class="formula-name">Working Capital</span><span class="formula">Current Assets − Current Liabilities</span><span class="formula-hint">Short-term operational health.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Personal Finance Basics</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Budget Rule (50/30/20)</span><span class="formula">50% needs, 30% wants, 20% savings</span><span class="formula-hint">A simple budgeting guideline.</span></li>
+                <li><span class="formula-name">Emergency Fund</span><span class="formula">3–6 months of essential expenses</span><span class="formula-hint">Safety net for unexpected events.</span></li>
+                <li><span class="formula-name">Simple Interest</span><span class="formula">SI = P × R × T / 100</span><span class="formula-hint">Interest calculated on principal only.</span></li>
+                <li><span class="formula-name">Compound Interest</span><span class="formula">A = P × (1 + r/n)<sup>n×t</sup></span><span class="formula-hint">Interest on principal plus accumulated interest.</span></li>
+              </ul>
+              <div class="concept-tip">
+                <strong>Tip:</strong> Start tracking income and expenses early &mdash; it's a core habit for finance and business careers.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tab-marketing" aria-labelledby="tabBtnMarketing" hidden>
+          <div class="concept-grid">
+            <div class="card concept-card">
+              <h3>Core Frameworks</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">4 Ps</span><span class="formula">Product, Price, Place, Promotion</span><span class="formula-hint">The classic marketing mix.</span></li>
+                <li><span class="formula-name">STP</span><span class="formula">Segmentation, Targeting, Positioning</span><span class="formula-hint">How to choose and reach the right audience.</span></li>
+                <li><span class="formula-name">AIDA</span><span class="formula">Attention, Interest, Desire, Action</span><span class="formula-hint">Customer journey through a message.</span></li>
+                <li><span class="formula-name">SWOT</span><span class="formula">Strengths, Weaknesses, Opportunities, Threats</span><span class="formula-hint">Internal and external situation analysis.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Marketing Metrics</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">CAC</span><span class="formula">Total Marketing Spend / New Customers</span><span class="formula-hint">Cost to acquire one customer.</span></li>
+                <li><span class="formula-name">LTV</span><span class="formula">Avg. Purchase Value × Purchases × Lifespan</span><span class="formula-hint">Total value of a customer over time.</span></li>
+                <li><span class="formula-name">LTV:CAC Ratio</span><span class="formula">LTV / CAC</span><span class="formula-hint">A healthy target is often 3:1 or higher.</span></li>
+                <li><span class="formula-name">Conversion Rate</span><span class="formula">Conversions / Total Visitors × 100</span><span class="formula-hint">How well you turn interest into action.</span></li>
+                <li><span class="formula-name">ROMI</span><span class="formula">(Revenue from Marketing − Marketing Cost) / Marketing Cost × 100</span><span class="formula-hint">Return on marketing investment.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Digital Marketing Essentials</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">CTR</span><span class="formula">Clicks / Impressions × 100</span><span class="formula-hint">Ad or link engagement rate.</span></li>
+                <li><span class="formula-name">CPA</span><span class="formula">Total Cost / Acquisitions</span><span class="formula-hint">Cost per acquisition/action.</span></li>
+                <li><span class="formula-name">CPC</span><span class="formula">Total Ad Cost / Clicks</span><span class="formula-hint">Cost paid for each click.</span></li>
+                <li><span class="formula-name">Email Open Rate</span><span class="formula">Opens / Delivered Emails × 100</span><span class="formula-hint">Subject line and timing effectiveness.</span></li>
+              </ul>
+              <div class="concept-tip">
+                <strong>Tip:</strong> Always define one clear goal per campaign before choosing channels or metrics.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tab-business" aria-labelledby="tabBtnBusiness" hidden>
+          <div class="concept-grid">
+            <div class="card concept-card">
+              <h3>Strategy &amp; Analysis</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Porter's 5 Forces</span><span class="formula">Rivalry, New Entrants, Substitutes, Buyer Power, Supplier Power</span><span class="formula-hint">Industry competitiveness analysis.</span></li>
+                <li><span class="formula-name">PESTLE</span><span class="formula">Political, Economic, Social, Tech, Legal, Environmental</span><span class="formula-hint">Macro-environment scanning.</span></li>
+                <li><span class="formula-name">BCG Matrix</span><span class="formula">Stars, Cash Cows, Question Marks, Dogs</span><span class="formula-hint">Portfolio analysis by growth and market share.</span></li>
+                <li><span class="formula-name">Value Proposition</span><span class="formula">Customer Jobs + Pains + Gains → Your Solution</span><span class="formula-hint">Why customers should choose you.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Operations &amp; Planning</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Break-Even</span><span class="formula">Fixed Costs / (Price − Variable Cost)</span><span class="formula-hint">Units needed to cover all costs.</span></li>
+                <li><span class="formula-name">SMART Goals</span><span class="formula">Specific, Measurable, Achievable, Relevant, Time-bound</span><span class="formula-hint">A framework for setting clear goals.</span></li>
+                <li><span class="formula-name">Contribution Margin</span><span class="formula">Price − Variable Cost per Unit</span><span class="formula-hint">Amount each sale contributes to fixed costs.</span></li>
+                <li><span class="formula-name">Inventory Turnover</span><span class="formula">COGS / Average Inventory</span><span class="formula-hint">How quickly inventory is sold and replaced.</span></li>
+              </ul>
+            </div>
+            <div class="card concept-card">
+              <h3>Professional Communication</h3>
+              <ul class="formula-list">
+                <li><span class="formula-name">Elevator Pitch</span><span class="formula">Who you are + What you do + Value + Ask</span><span class="formula-hint">A clear 30-second introduction.</span></li>
+                <li><span class="formula-name">STAR Method</span><span class="formula">Situation, Task, Action, Result</span><span class="formula-hint">Structure for interview answers.</span></li>
+                <li><span class="formula-name">Executive Summary</span><span class="formula">Problem → Solution → Market → Ask</span><span class="formula-hint">Lead with the most important point.</span></li>
+              </ul>
+              <div class="concept-tip">
+                <strong>Tip:</strong> In business writing, lead with the conclusion, then support it with evidence.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Kit -->
+    <section class="section" id="career">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Career Kit</p>
+          <h2>Get job-ready with confidence</h2>
+          <p class="section-lead">A practical checklist for business, finance, and marketing graduates entering the job market. Your progress is saved in this browser.</p>
+        </div>
+
+        <div class="career-layout">
+          <div class="card checklist-card">
+            <div class="checklist-header">
+              <h3>Your career checklist</h3>
+              <div class="progress-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Checklist progress" id="progressBar">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0% complete</span>
+              </div>
+            </div>
+            <ul class="checklist" id="careerChecklist">
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="resume"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Polish your resume</strong> — Tailor it to each role, quantify achievements (e.g., "grew engagement by 20%").</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="linkedin"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Optimize LinkedIn</strong> — Professional photo, clear headline, skills, and a summary that shows your value.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="portfolio"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Build a portfolio</strong> — Include projects, case studies, campaigns, or financial analysis samples.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="elevator"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Practice your elevator pitch</strong> — A confident 30-second intro about who you are and what you offer.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="interview"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Prepare STAR stories</strong> — Have 3–5 examples ready for behavioral interview questions.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="network"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Network intentionally</strong> — Reach out to alumni, attend events, and do informational interviews.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="skills"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Strengthen core tools</strong> — Excel/Sheets, presentation skills, and basics of analytics or CRM tools.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="finance-basics"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Know key financial indicators</strong> — Understand inflation, interest rates, GDP, and how they affect business decisions.</span></label>
+              </li>
+              <li class="checklist-item">
+                <label><input type="checkbox" data-task="certs"><span class="checkmark" aria-hidden="true"></span><span class="task-text"><strong>Consider a certification</strong> — Google Analytics, HubSpot, Excel, or a finance fundamentals course.</span></label>
+              </li>
+            </ul>
+            <button class="btn btn-ghost btn-small" id="resetChecklistBtn" type="button">Reset checklist</button>
+          </div>
+
+          <div class="career-side">
+            <div class="card tip-card">
+              <p class="tip-label">Interview tip</p>
+              <h3 id="tipTitle">Use the STAR method</h3>
+              <p id="tipText">When asked a behavioral question, structure your answer as Situation, Task, Action, Result. It keeps your story clear and focused on impact.</p>
+              <button class="btn btn-secondary btn-small" id="nextTipBtn" type="button">Next tip</button>
+            </div>
+            <div class="card tip-card accent-card">
+              <p class="tip-label">Quick wins</p>
+              <h3>Stand out as a graduate</h3>
+              <ul class="simple-list">
+                <li>Quantify results on your resume, even from class projects.</li>
+                <li>Learn to read a basic P&amp;L, balance sheet, and cash flow statement.</li>
+                <li>Follow industry news (markets, inflation, consumer trends, brands).</li>
+                <li>Understand key indicators like repo rate, CPI, and GDP.</li>
+                <li>Bring a point of view to interviews, not just answers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="section section-alt" id="resources">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Resources</p>
+          <h2>Keep learning</h2>
+          <p class="section-lead">Trusted, free resources to deepen your skills in business, finance, and marketing.</p>
+        </div>
+        <div class="resources-grid">
+          <a class="card resource-card" href="https://www.investopedia.com/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Finance</span>
+            <h3>Investopedia</h3>
+            <p>Clear explanations of financial terms, concepts, and market basics.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+          <a class="card resource-card" href="https://www.rbi.org.in/FinancialEducation/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Finance</span>
+            <h3>RBI Financial Education</h3>
+            <p>Learn about banking, inflation, interest rates, and financial awareness in India.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+          <a class="card resource-card" href="https://academy.hubspot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Marketing</span>
+            <h3>HubSpot Academy</h3>
+            <p>Free courses and certifications on marketing, sales, and content.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+          <a class="card resource-card" href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Marketing</span>
+            <h3>Google Skillshop</h3>
+            <p>Free training on Google Analytics, Ads, and other tools.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+          <a class="card resource-card" href="https://www.coursera.org/browse/business" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Business</span>
+            <h3>Coursera Business</h3>
+            <p>Courses from top universities on business, finance, and strategy.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+          <a class="card resource-card" href="https://www.sba.gov/business-guide" target="_blank" rel="noopener noreferrer">
+            <span class="resource-tag">Business</span>
+            <h3>SBA Business Guide</h3>
+            <p>Practical guidance on planning, launching, and managing a business.</p>
+            <span class="resource-link">Visit site &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">GC</span>
+          <span class="brand-name">GradCrate</span>
+        </div>
+        <p>A free, open toolkit for business, finance, and marketing graduates.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-heading">On this page</p>
+        <ul>
+          <li><a href="#tools">Calculators</a></li>
+          <li><a href="#concepts">Cheat Sheets</a></li>
+          <li><a href="#career">Career Kit</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-note">
+        <p class="footer-heading">Host it free</p>
+        <p>This site is static and ready for <strong>GitHub Pages</strong>. No backend required.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> GradCrate. Built for students, by students.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8593;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "gradcrate-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android APK wrapper for the GradCrate static website",
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
